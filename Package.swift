@@ -28,13 +28,19 @@ let package = Package(
         .macro(
             name: "SwiftyChainMacros",
             dependencies: [
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax")
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftParserDiagnostics", package: "swift-syntax")
             ]
         ),
 
         // Library that exposes a macro as part of its API, which is used in client programs.
-        .target(name: "SwiftyChain", dependencies: ["SwiftyChainMacros"]),
+        .target(
+            name: "SwiftyChain",
+            dependencies: ["SwiftyChainMacros"]
+        ),
 
         // A client of the library, which is able to use the macro in its own code.
         .executableTarget(name: "SwiftyChainClient", dependencies: ["SwiftyChain"]),
@@ -44,7 +50,11 @@ let package = Package(
             name: "SwiftyChainTests",
             dependencies: [
                 "SwiftyChainMacros",
-                .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax")
             ]
         ),
     ]
