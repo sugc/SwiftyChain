@@ -19,7 +19,7 @@ Pod::Spec.new do |s|
 
   s.source       = { :git => "https://github.com/sugc/SwiftyChain.git", :tag => "#{s.version}" }
 
-  s.prepare_command = 'swift build -c release && cp -f .build/release/SwiftyChainMacros ./Binary'
+  s.prepare_command = 'swift build -c release && cp -f .build/release/SwiftyChainMacros-tool ./Binary/SwiftyChainMacros'
 
   s.source_files  = "Sources/SwiftyChain/**/*.{c,h,m,swift}"
   s.swift_versions = "5.9"
@@ -29,12 +29,12 @@ Pod::Spec.new do |s|
   s.preserve_paths = ["Binary/SwiftyChainMacros"]
   s.pod_target_xcconfig = {
     'OTHER_SWIFT_FLAGS' => [
-      '-load-plugin-executable /Users/sugcs/SwiftyChain/Binary/SwiftyChainMacros#SwiftyChainMacros'
+      '-load-plugin-executable ${PODS_ROOT}/SwiftyChain/Binary/SwiftyChainMacros#SwiftyChainMacros'
     ]
   }
   s.user_target_xcconfig = {
     'OTHER_SWIFT_FLAGS' => [
-      '-load-plugin-executable /Users/sugcs/SwiftyChain/Binary/SwiftyChainMacros#SwiftyChainMacros'
+      '-load-plugin-executable ${PODS_ROOT}/SwiftyChain/Binary/SwiftyChainMacros#SwiftyChainMacros'
     ]
   }
 
